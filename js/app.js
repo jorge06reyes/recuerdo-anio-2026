@@ -1,0 +1,91 @@
+import { content } from "./data.js?v=3";
+
+const { createApp, ref } = Vue;
+const vuetify = Vuetify.createVuetify({
+  theme: {
+    defaultTheme: "loreTheme",
+    themes: {
+      loreTheme: {
+        dark: true,
+        colors: {
+          background: "#0B0F17",
+          surface: "#121824",
+          sky: "#38BDF8",
+          "sky-light": "#7DD3FC"
+        }
+      }
+    }
+  },
+  icons: {
+    defaultSet: "mdi"
+  }
+});
+
+createApp({
+  setup() {
+    const hero = ref(content.hero);
+    const reasons = ref(content.reasons);
+    const timeline = ref(content.timeline);
+    const favorites = ref(content.favorites);
+    const vouchers = ref(content.vouchers);
+    const reasonSnackbar = ref(false);
+    const displayedReason = ref("");
+
+    function showAnotherReason() {
+      const options = reasons.value.randomReasons;
+      let nextReason = options[Math.floor(Math.random() * options.length)];
+      if (options.length > 1 && nextReason === displayedReason.value) {
+        nextReason = options[(options.indexOf(nextReason) + 1) % options.length];
+      }
+      displayedReason.value = nextReason;
+      reasonSnackbar.value = true;
+    }
+
+    function toggleVoucher(index) {
+      vouchers.value.items[index].redeemed = !vouchers.value.items[index].redeemed;
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    return {
+      hero,
+      reasons,
+      timeline,
+      favorites,
+      vouchers,
+      reasonSnackbar,
+      displayedReason,
+      showAnotherReason,
+      toggleVoucher,
+      scrollToSection
+    };
+  },
+
+  mounted() {
+    const elements = this.$el.querySelectorAll(".reveal");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+  }
+})
+  .use(vuetify)
+  .mount("#app");

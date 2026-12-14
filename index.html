@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0F17" />
+    <title>Nuestro recuento</title>
+
+    <!-- Si cambias de dominio, actualiza estas URL absolutas para WhatsApp. -->
+    <meta property="og:title" content="Recordemos este año" />
+    <meta property="og:description" content="Un espacio para guardar un poquito de todo lo bonito que compartimos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pruebas.flavstore.com/" />
+    <meta property="og:image" content="https://pruebas.flavstore.com/imagenes/portada-ejemplo.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Un corazón formado con las manos al atardecer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@3.7.6/dist/vuetify.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/custom.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <v-app>
+        <main class="mobile-shell" aria-label="Recuerdo especial">
+          <!-- Parte 1: Portada -->
+          <section id="inicio" class="section hero-section" aria-labelledby="hero-title">
+            <v-img
+              :src="hero.image"
+              :alt="hero.imageAlt"
+              cover
+              eager
+              class="hero-image"
+            >
+              <template v-slot:placeholder>
+                <div class="image-placeholder">
+                  <v-icon icon="mdi-image-outline" size="42" />
+                  <span>{{ hero.imagePlaceholder }}</span>
+                </div>
+              </template>
+            </v-img>
+
+            <div class="hero-overlay"></div>
+            <div class="hero-content reveal">
+              <p class="eyebrow">{{ hero.eyebrow }}</p>
+              <h1 id="hero-title">{{ hero.title }}</h1>
+              <p class="hero-subtitle">{{ hero.subtitle }}</p>
+            </div>
+
+            <button class="scroll-cue" type="button" aria-label="Deslizar hacia abajo" @click="scrollToSection('razones')">
+              <span>{{ hero.scrollLabel }}</span>
+              <v-icon icon="mdi-chevron-down" size="28" />
+            </button>
+          </section>
+
+          <!-- Parte 2: Razones -->
+          <section id="razones" class="section reasons-section" aria-labelledby="reasons-title">
+            <div class="section-heading reveal">
+              <p class="eyebrow">{{ reasons.eyebrow }}</p>
+              <h2 id="reasons-title">{{ reasons.title }}</h2>
+            </div>
+
+            <div class="reasons-grid">
+              <v-card
+                v-for="(reason, index) in reasons.cards"
+                :key="index"
+                class="reason-card reveal"
+                :style="{ '--delay': `${index * 80}ms` }"
+                elevation="0"
+              >
+                <v-img :src="reason.image" :alt="reason.imageAlt" cover class="reason-image" aspect-ratio="16/10">
+                  <template v-slot:placeholder>
+                    <div class="image-placeholder small">
+                      <v-icon icon="mdi-image-outline" size="32" />
+                      <span>{{ reason.imagePlaceholder }}</span>
+                    </div>
+                  </template>
+                </v-img>
+                <v-card-text>
+                  <h3>{{ reason.title }}</h3>
+                  <p>{{ reason.text }}</p>
+                </v-card-text>
+              </v-card>
+            </div>
+
+            <v-btn
+              class="sky-button reveal"
+              rounded="pill"
+              size="large"
+              prepend-icon="mdi-heart-outline"
+              @click="showAnotherReason"
+            >
+              Otra razón
+            </v-btn>
+
+            <v-snackbar
+              v-model="reasonSnackbar"
+              location="bottom"
+              :timeout="2600"
+              rounded="pill"
+              color="sky"
+            >
+              {{ displayedReason }}
+            </v-snackbar>
+          </section>
+
+          <!-- Parte 3: Timeline -->
+          <section id="momentos" class="section timeline-section" aria-labelledby="timeline-title">
+            <div class="section-heading reveal">
+              <p class="eyebrow">{{ timeline.eyebrow }}</p>
+              <h2 id="timeline-title">{{ timeline.title }}</h2>
+            </div>
+
+            <v-timeline density="compact" side="end" line-inset="14" class="love-timeline">
+              <v-timeline-item
+                v-for="(item, index) in timeline.items"
+                :key="index"
+                dot-color="#38BDF8"
+                size="small"
+                class="timeline-item reveal"
+                :style="{ '--delay': `${index * 90}ms` }"
+              >
+                <v-card class="timeline-card" elevation="0">
+                  <v-img :src="item.image" :alt="item.imageAlt" cover class="timeline-image" aspect-ratio="16/9">
+                    <template v-slot:placeholder>
+                      <div class="image-placeholder small">
+                        <v-icon icon="mdi-image-outline" size="32" />
+                        <span>{{ item.imagePlaceholder }}</span>
+                      </div>
+                    </template>
+                  </v-img>
+                  <v-card-text>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.text }}</p>
+                  </v-card-text>
+                </v-card>
+              </v-timeline-item>
+            </v-timeline>
+          </section>
+
+          <!-- Parte 4: Momentos favoritos -->
+          <section id="favoritos" class="section favorites-section" aria-labelledby="favorites-title">
+            <div class="section-heading reveal">
+              <p class="eyebrow">{{ favorites.eyebrow }}</p>
+              <h2 id="favorites-title">{{ favorites.title }}</h2>
+            </div>
+
+            <div class="favorites-list">
+              <v-card
+                v-for="(favorite, index) in favorites.items"
+                :key="index"
+                class="favorite-card reveal"
+                :class="{ 'favorite-card-alt': index % 2 === 1 }"
+                :style="{ '--delay': `${index * 100}ms` }"
+                elevation="0"
+              >
+                <v-img :src="favorite.image" :alt="favorite.imageAlt" cover class="favorite-image" aspect-ratio="4/3">
+                  <template v-slot:placeholder>
+                    <div class="image-placeholder">
+                      <v-icon icon="mdi-image-outline" size="36" />
+                      <span>{{ favorite.imagePlaceholder }}</span>
+                    </div>
+                  </template>
+                </v-img>
+                <v-card-text>
+                  <span class="favorite-number">0{{ index + 1 }}</span>
+                  <h3>{{ favorite.title }}</h3>
+                  <p>{{ favorite.text }}</p>
+                </v-card-text>
+              </v-card>
+            </div>
+          </section>
+
+          <!-- Parte 5: Vales -->
+          <section id="vales" class="section vouchers-section" aria-labelledby="vouchers-title">
+            <div class="section-heading reveal">
+              <p class="eyebrow">{{ vouchers.eyebrow }}</p>
+              <h2 id="vouchers-title">{{ vouchers.title }}</h2>
+            </div>
+
+            <div class="vouchers-list">
+              <button
+                v-for="(voucher, index) in vouchers.items"
+                :key="index"
+                class="voucher-card reveal"
+                :class="{ redeemed: voucher.redeemed }"
+                :style="{ '--delay': `${index * 80}ms` }"
+                type="button"
+                :aria-pressed="voucher.redeemed"
+                @click="toggleVoucher(index)"
+              >
+                <span class="voucher-image-wrap">
+                  <v-img :src="voucher.image" :alt="voucher.imageAlt" cover class="voucher-image">
+                    <template v-slot:placeholder>
+                      <span class="voucher-placeholder">
+                        <v-icon icon="mdi-gift-outline" size="34" />
+                        {{ voucher.imagePlaceholder }}
+                      </span>
+                    </template>
+                  </v-img>
+                  <span class="voucher-check">
+                    <v-icon icon="mdi-check" size="22" />
+                  </span>
+                </span>
+                <span class="voucher-copy">
+                  <strong>{{ voucher.title }}</strong>
+                  <span>{{ voucher.redeemed ? voucher.redeemedText : voucher.text }}</span>
+                </span>
+              </button>
+            </div>
+          </section>
+        </main>
+      </v-app>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vuetify@3.7.6/dist/vuetify.min.js"></script>
+    <script type="module" src="./js/app.js?v=3"></script>
+  </body>
+</html>
