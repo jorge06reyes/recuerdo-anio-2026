@@ -1,0 +1,80 @@
+# Recuerdo de año
+
+Una pagina web romantica y responsiva para compartir recuerdos, momentos especiales y pequenos planes de una relacion.
+
+## Caracteristicas
+
+- Portada con imagen principal y descripcion.
+- Tarjetas con razones especiales.
+- Linea de tiempo de recuerdos.
+- Galeria de momentos favoritos.
+- Vales interactivos que pueden marcarse como canjeados.
+- Animaciones al deslizar y soporte para movimiento reducido.
+- Diseno adaptable para dispositivos moviles y escritorio.
+
+## Tecnologias
+
+- HTML5 y CSS3
+- JavaScript
+- Vue.js 3
+- Vuetify 3
+- Material Design Icons
+- Google Fonts
+- Docker y Nginx
+
+## Ejecutar localmente
+
+Puedes abrir `index.html` directamente en el navegador. Para obtener una experiencia mas estable, utiliza un servidor local:
+
+```powershell
+python -m http.server 8080
+```
+
+Despues, visita `http://localhost:8080`.
+
+## Ejecutar con Docker
+
+Construye y levanta el sitio con Docker Compose:
+
+```powershell
+docker compose up --build
+```
+
+Abre `http://localhost:8500`.
+
+Para detener el contenedor:
+
+```powershell
+docker compose down
+```
+
+## Personalizacion
+
+El contenido principal se encuentra en [js/data.js](js/data.js). Desde ahi puedes modificar:
+
+- Titulo y subtitulo de la portada.
+- Razones y frases aleatorias.
+- Momentos de la linea de tiempo.
+- Momentos favoritos.
+- Vales disponibles.
+- Textos alternativos e informacion de las imagenes.
+
+Las fotos se pueden reemplazar dentro de [imagenes/](imagenes/). Los estilos principales estan en [css/custom.css](css/custom.css).
+
+Antes de subir el sitio a un dominio propio, actualiza las URLs abiertas de WhatsApp y las etiquetas Open Graph del `<head>` en [index.html](index.html).
+
+## Estructura
+
+```text
+.
+|-- index.html
+|-- README.md
+|-- Dockerfile
+|-- compose.yaml
+|-- css/
+|   `-- custom.css
+|-- imagenes/
+`-- js/
+    |-- app.js
+    `-- data.js
+```
