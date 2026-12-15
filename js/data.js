@@ -2,9 +2,9 @@
 // Puedes usar rutas locales, por ejemplo: "./imagenes/nuestra-foto.jpg".
 export const content = {
   hero: {
-    eyebrow: "Un pequeño detalle para ti",
-    title: "Lore, qué bonito coincidir contigo",
-    subtitle: "Un espacio para guardar un poquito de todo lo bonito que compartimos.",
+    eyebrow: "Han pasado muchas cosas ...",
+    title: "Lore, recordemos juntos este año.",
+    subtitle: "By, tu novio Miguel que te ama mucho.",
     scrollLabel: "Desliza para descubrir",
     image: "./imagenes/portada-ejemplo.jpg",
     imageAlt: "Un corazón formado con las manos al atardecer",
@@ -12,15 +12,15 @@ export const content = {
   },
 
   reasons: {
-    eyebrow: "Las pequeñas cosas",
-    title: "Razones por las que me gusta estar contigo",
+    eyebrow: "Veamos porque me gusta estar contigo",
+    title: "Me gustas tanto porque...",
     cards: [
       {
         image: "./imagenes/sonrisas-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para reemplazar",
         imagePlaceholder: "[Imagen 2 para reemplazar]",
-        title: "Tu forma de sonreír",
-        text: "Tienes esa magia de hacer que hasta un día cualquiera se sienta especial."
+        title: "Tu forma tan bonita de sonreir",
+        text: "Tienes esa magia de hacer que hasta un día cualquiera se sienta especial, con todo y tus dientitos de metal <3."
       },
       {
         image: "./imagenes/juntos-ejemplo.jpg",
