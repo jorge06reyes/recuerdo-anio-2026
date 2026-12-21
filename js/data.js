@@ -125,7 +125,7 @@ export const content = {
         imageAlt: "Fotografía de ejemplo para una aventura",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Aventuras por la ciudad",
-        text: "Tú eliges la linea y yo elijo la estación, veamos que nuevos lugares conocemos"
+        text: "Tú eliges la linea y yo elijo la estación, veamos que nuevos lugares conocemos."
       }
     ]
   }
