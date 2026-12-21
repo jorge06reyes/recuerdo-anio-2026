@@ -8,40 +8,41 @@ export const content = {
     scrollLabel: "Desliza para descubrir",
     image: "./imagenes/portada-ejemplo.jpg",
     imageAlt: "Un corazón formado con las manos al atardecer",
-    imagePlaceholder: "[Imagen 1 para reemplazar]"
+    imagePlaceholder: ""
   },
 
   reasons: {
-    eyebrow: "Veamos porque me gusta estar contigo",
-    title: "Me gustas tanto porque...",
+    eyebrow: "Cosas que vivimos este año",
+    title: "Recuerdo que ...",
     cards: [
       {
         image: "./imagenes/sonrisas-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para reemplazar",
         imagePlaceholder: "[Imagen 2 para reemplazar]",
-        title: "Tu forma tan bonita de sonreir",
-        text: "Tienes esa magia de hacer que hasta un día cualquiera se sienta especial, con todo y tus dientitos de metal <3."
+        title: "Tu regalo de cumpleaños",
+        text: "Preparé un regalo muy especial para ti de cumpleaños."
       },
       {
         image: "./imagenes/juntos-ejemplo.jpg",
         imageAlt: "Fotografía de pareja de ejemplo",
         imagePlaceholder: "[Imagen 3 para reemplazar]",
-        title: "La calma de estar contigo",
-        text: "Me gusta que a tu lado podamos disfrutar tanto las aventuras como los momentos tranquilos."
+        title: "Nunca dejamos de platicar.",
+        text: "Aunque exisitan momentos difíciles, siempre me permitiste seguir platicando y estar cerquita de ti."
       },
       {
         image: "./imagenes/recuerdo-ejemplo.jpg",
         imageAlt: "Fotografía de pareja de ejemplo",
         imagePlaceholder: "[Imagen 4 para reemplazar]",
-        title: "Todo lo que compartimos",
+        title: "Nuevas aventuras",
         text: "Las risas, las conversaciones y esos detalles que terminan convirtiéndose en recuerdos."
       }
     ],
     randomReasons: [
-      "Porque contigo siempre hay algo que celebrar.",
-      "Porque haces más bonitos mis días.",
-      "Porque me encanta seguir descubriendo el mundo a tu lado.",
-      "Porque hasta los planes sencillos se vuelven especiales contigo."
+      "Muchas  pijamadas.",
+      "Días maravillosos juntos <3",
+      "Cenas disfrutando de nuestra compañia",
+      "Peliculas, palomitas y abrazos",
+      "Regalos y detalles sorpresa"
     ]
   },
 
