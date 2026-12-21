@@ -16,11 +16,11 @@ export const content = {
     title: "Recuerdo que ...",
     cards: [
       {
-        image: "./imagenes/sonrisas-ejemplo.jpg",
+        image: "./imagenes/regalo-cumple-lore.jpeg",
         imageAlt: "Fotografía de ejemplo para reemplazar",
         imagePlaceholder: "[Imagen 2 para reemplazar]",
         title: "Tu regalo de cumpleaños",
-        text: "Preparé un regalo de cumpleaños muy especial para ti."
+        text: "Recuerdo que preparé un regalo de cumpleaños muy especial para ti."
       },
       {
         image: "./imagenes/juntos-ejemplo.jpg",
