@@ -27,14 +27,14 @@ export const content = {
         imageAlt: "Fotografía de pareja de ejemplo",
         imagePlaceholder: "[Imagen 3 para reemplazar]",
         title: "Nunca dejamos de estar cerquita.",
-        text: "Aunque existieron momentos complicados, siempre nos permitiste seguir platicando y estar cerquita el uno con el otro."
+        text: "Aunque existieron momentos complicados, siempre nos permitimos estar cerquita el uno con el otro."
       },
       {
         image: "./imagenes/recuerdo-ejemplo.jpg",
         imageAlt: "Fotografía de pareja de ejemplo",
         imagePlaceholder: "[Imagen 4 para reemplazar]",
         title: "Nuevas aventuras",
-        text: "Creamos cada día nuevas aventuras llenas de risas, chistes y cosas absurdas."
+        text: "Creamos cada día nuevas aventuras llenas de risas, chistes y cosas absurdas y divertidas."
       }
     ],
     randomReasons: [
