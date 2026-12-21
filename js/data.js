@@ -121,7 +121,7 @@ export const content = {
         text: "Falta mostrarte un lugar especial y tranquilo que me gusta tanto."
       },
       {
-        image: "./imagenes/aventura-ejemplo.jpg",
+        image: "./imagenes/aventuras-ciudad.jpeg",
         imageAlt: "Fotografía de ejemplo para una aventura",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Aventuras por la ciudad",
