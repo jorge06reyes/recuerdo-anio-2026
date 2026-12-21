@@ -20,7 +20,7 @@ export const content = {
         imageAlt: "Fotografía de ejemplo para reemplazar",
         imagePlaceholder: "[Imagen 2 para reemplazar]",
         title: "Tu regalo de cumpleaños",
-        text: "Recuerdo que preparé un regalo de cumpleaños muy especial para ti."
+        text: "Recuerdo que preparé un regalo de cumpleaños muy especial para ti, la más apapachable de todos los condados."
       },
       {
         image: "./imagenes/juntos-ejemplo.jpg",
@@ -30,7 +30,7 @@ export const content = {
         text: "Aunque existieron momentos complicados, siempre nos permitimos estar cerquita el uno con el otro."
       },
       {
-        image: "./imagenes/recuerdo-ejemplo.jpg",
+        image: "./imagenes/nuevas-aventuras.jpeg",
         imageAlt: "Fotografía de pareja de ejemplo",
         imagePlaceholder: "[Imagen 4 para reemplazar]",
         title: "Nuevas aventuras",
@@ -51,25 +51,25 @@ export const content = {
     title: "Comenzamos con muchas emociones extremas <3",
     items: [
       {
-        image: "./imagenes/historia-ejemplo.jpg",
+        image: "./imagenes/collar-corazon-terciopelo.jpeg",
         imageAlt: "Fotografía de ejemplo para un recuerdo compartido",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Cuando todo comenzó",
         text: "Cada historia tiene un comienzo, y el nuestro merece un lugar especial."
       },
       {
-        image: "./imagenes/aventura-ejemplo.jpg",
+        image: "./imagenes/aventura-six-flags.jpeg",
         imageAlt: "Fotografía de ejemplo para una aventura",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Una aventura juntos",
-        text: "Cada comienzo debe ser unico y lleno de emoción, como el lugar donde decidí que iniciaramos."
+        text: "Cada comienzo debe ser unico y lleno de emoción, como el lugar donde inició todo."
       },
       {
-        image: "./imagenes/juntos-ejemplo.jpg",
+        image: "./imagenes/abrazados-six-flags.jpeg",
         imageAlt: "Fotografía de ejemplo para un momento especial",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Una montaña rusa",
-        text: "No importa que aterradora parezca la vida, quiero que la recorramos juntos, tomados de la mano."
+        text: "No importa que aterradora parezca la vida, quiero que la recorramos juntos, siempre abrazados."
       }
     ]
   },
