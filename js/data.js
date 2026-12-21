@@ -103,29 +103,29 @@ export const content = {
   },
 
   vouchers: {
-    eyebrow: "Nos esperan muchos momentos nuevos juntos",
-    title: "Pequeños futuros",
+    eyebrow: "Nos esperan nuevos momentos jutos \"Mi Amor\"",
+    title: "Aventuras pendientes para este nuevo año",
     items: [
       {
         image: "./imagenes/juntos-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para una cita",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Veremos una nueva pelicula juntos",
-        text: "Tenemos pendiente una noche con pelicualas y palomitas ¡Avengers Doomsday."
+        text: "Noche con pelicualas y palomitas viendo ¡Avengers Doomsday!"
       },
       {
         image: "./imagenes/recuerdo-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para un abrazo",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Picnic en chapultepec",
-        text: "Falta mostrarte mi lugar especial en el parque de chapultepec."
+        text: "Falta mostrarte un lugar especial y tranquilo que me gusta tanto."
       },
       {
         image: "./imagenes/aventura-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para una aventura",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Aventuras por la ciudad",
-        text: "Tú eliges la linea y yo elijo la estación, veamos que conocemos"
+        text: "Tú eliges la linea y yo elijo la estación, veamos que nuevos lugares conocemos"
       }
     ]
   }
