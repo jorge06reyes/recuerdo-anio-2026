@@ -90,26 +90,39 @@
               </v-card>
             </div>
 
-            <v-btn
+            <div class="reason-action">
+              <transition-group
+                name="reason-toast"
+                tag="div"
+                class="reason-stack"
+                role="log"
+                aria-live="polite"
+                aria-relevant="additions text"
+                :style="{ '--reason-duration': `${reasonDuration}ms` }"
+              >
+                <div
+                  v-for="reason in visibleReasons"
+                  :key="reason.id"
+                  class="reason-toast"
+                >
+                  <div
+                    class="reason-toast-content"
+                    @animationend.self="$event.animationName === 'reason-fade' && removeReason(reason.id)"
+                  >
+                    {{ reason.text }}
+                  </div>
+                </div>
+              </transition-group>
+              <v-btn
                 class="sky-button reveal"
                 rounded="pill"
                 size="large"
                 prepend-icon="mdi-heart-outline"
                 @click="showAnotherReason"
               >
-              ¿Como que aventuras?
-            </v-btn>
-
-
-            <v-snackbar
-              v-model="reasonSnackbar"
-              location="bottom"
-              :timeout="2600"
-              rounded="pill"
-              color="sky"
-            >
-              {{ displayedReason }}
-            </v-snackbar>
+                ¿Como que aventuras?
+              </v-btn>
+            </div>
           </section>
 
           <!-- Parte 3: Timeline -->

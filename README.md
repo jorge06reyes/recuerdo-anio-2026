@@ -6,6 +6,7 @@ Una pagina web romantica y responsiva para compartir recuerdos, momentos especia
 
 - Portada con imagen principal y descripcion.
 - Tarjetas con razones especiales.
+- Razones aleatorias apiladas arriba del boton, sin bloquear clics: hasta 3 mensajes que entran desde abajo y empujan suavemente los anteriores. Cada uno empieza visible, sube 6rem y se desvanece durante 4.2 segundos segun su propio tiempo de vida, incluso si aparece solo. Se elimina del DOM al terminar el desvanecimiento; con movimiento reducido solo se desvanece, sin desplazarse.
 - Linea de tiempo de recuerdos.
 - Galeria de momentos favoritos.
 - Vales interactivos que pueden marcarse como canjeados.
