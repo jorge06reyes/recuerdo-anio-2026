@@ -20,61 +20,61 @@ export const content = {
         imageAlt: "Fotografía de ejemplo para reemplazar",
         imagePlaceholder: "[Imagen 2 para reemplazar]",
         title: "Tu regalo de cumpleaños",
-        text: "Preparé un regalo muy especial para ti de cumpleaños."
+        text: "Preparé un regalo de cumpleaños muy especial para ti."
       },
       {
         image: "./imagenes/juntos-ejemplo.jpg",
         imageAlt: "Fotografía de pareja de ejemplo",
         imagePlaceholder: "[Imagen 3 para reemplazar]",
-        title: "Nunca dejamos de platicar.",
-        text: "Aunque exisitan momentos difíciles, siempre me permitiste seguir platicando y estar cerquita de ti."
+        title: "Nunca dejamos de estar cerquita.",
+        text: "Aunque existieron momentos complicados, siempre nos permitiste seguir platicando y estar cerquita el uno con el otro."
       },
       {
         image: "./imagenes/recuerdo-ejemplo.jpg",
         imageAlt: "Fotografía de pareja de ejemplo",
         imagePlaceholder: "[Imagen 4 para reemplazar]",
         title: "Nuevas aventuras",
-        text: "Las risas, las conversaciones y esos detalles que terminan convirtiéndose en recuerdos."
+        text: "Creamos cada día nuevas aventuras llenas de risas, chistes y cosas absurdas."
       }
     ],
     randomReasons: [
-      "Muchas  pijamadas.",
-      "Días maravillosos juntos <3",
+      "Comenzamos a tener piajamas bonitas, con momentos especiales.",
+      "Días maravillosos completamente juntos <3",
       "Cenas disfrutando de nuestra compañia",
-      "Peliculas, palomitas y abrazos",
-      "Regalos y detalles sorpresa"
+      "Peliculas, palomitas y abrazos en el cine",
+      "Regalos y detalles sorpresa en días especiales"
     ]
   },
 
   timeline: {
-    eyebrow: "Nuestra historia",
-    title: "Momentos que nos definen",
+    eyebrow: "Una nueva historia juntos",
+    title: "Comenzamos con muchas emociones extremas <3",
     items: [
       {
         image: "./imagenes/historia-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para un recuerdo compartido",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Cuando todo comenzó",
-        text: "Cada historia tiene un comienzo, y el nuestro merece un lugar especial aquí."
+        text: "Cada historia tiene un comienzo, y el nuestro merece un lugar especial."
       },
       {
         image: "./imagenes/aventura-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para una aventura",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Una aventura juntos",
-        text: "De esos días que se quedan en la memoria por todo lo que sentimos y compartimos."
+        text: "Cada comienzo debe ser unico y lleno de emoción, como el lugar donde decidí que iniciaramos."
       },
       {
         image: "./imagenes/juntos-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para un momento especial",
         imagePlaceholder: "[Imagen para reemplazar]",
-        title: "Los momentos de siempre",
-        text: "Porque lo cotidiano también puede ser extraordinario cuando estamos juntos."
+        title: "Una montaña rusa",
+        text: "Porque no importa que aterradora parezca la vida quiero que la vivamos juntos, tomados de la mano como si de subirnos a una montaña rusa se tratara"
       }
     ]
   },
 
-  favorites: {
+	favorites: {
     eyebrow: "Un año para recordar",
     title: "Mis momentos favoritos contigo",
     items: [
