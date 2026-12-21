@@ -69,62 +69,63 @@ export const content = {
         imageAlt: "Fotografía de ejemplo para un momento especial",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Una montaña rusa",
-        text: "Porque no importa que aterradora parezca la vida quiero que la vivamos juntos, tomados de la mano como si de subirnos a una montaña rusa se tratara"
+        text: "No importa que aterradora parezca la vida, quiero que la recorramos juntos, tomados de la mano."
       }
     ]
   },
 
 	favorites: {
-    eyebrow: "Un año para recordar",
+    eyebrow: "Un momento para recordar",
     title: "Mis momentos favoritos contigo",
     items: [
       {
         image: "./imagenes/sonrisas-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para un momento favorito",
         imagePlaceholder: "[Imagen para reemplazar]",
-        title: "Ese día que nos hizo sonreír",
-        text: "Uno de esos recuerdos que me gustaría volver a vivir una y otra vez."
+        title: "El mejor regalo del mundo",
+        text: "El día que me diste el mejor regalo del mundo."
       },
       {
         image: "./imagenes/recuerdo-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para otro momento favorito",
         imagePlaceholder: "[Imagen para reemplazar]",
-        title: "Un instante solo nuestro",
-        text: "Al mirar atrás, me quedo con todos esos pequeños momentos que hicieron especial este año."
+        title: "Días de flojera",
+        text: "Amo estar contigo abrazados mirando peliculas."
+      },
+      {
+	image: "./imagenes/recuerdo-ejemplo.jpg",
+	imageAlt: "Fotografia de el acta de matrimonio simbolica",
+	imagePlaceholder: "[Imagen para reemplazar]",
+	title: "El día que nos casamos",
+	text: "Recuerdo el día que simbolicamente me mandaste un acta de matrimonio, es tan bonito saber que te gustaria que compartieramos una vida juntos." 
       }
     ]
   },
 
   vouchers: {
-    eyebrow: "Para lo que viene",
-    title: "Pequeños planes para ti",
+    eyebrow: "Nos esperan muchos momentos nuevos juntos",
+    title: "Pequeños futuros",
     items: [
       {
         image: "./imagenes/juntos-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para una cita",
         imagePlaceholder: "[Imagen para reemplazar]",
-        title: "Vale por una cita sorpresa",
-        text: "Un plan para disfrutar juntos. Toca para canjear.",
-        redeemedText: "¡Canjeado! Tenemos una cita pendiente.",
-        redeemed: false
+        title: "Veremos una nueva pelicula juntos",
+        text: "Tenemos pendiente una noche con pelicualas y palomitas ¡Avengers Doomsday."
       },
       {
         image: "./imagenes/recuerdo-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para un abrazo",
         imagePlaceholder: "[Imagen para reemplazar]",
-        title: "Vale por un abrazo largo",
-        text: "De esos que hacen que todo se sienta mejor. Toca para canjear.",
-        redeemedText: "¡Canjeado! Tu abrazo está esperándote.",
-        redeemed: false
+        title: "Picnic en chapultepec",
+        text: "Falta mostrarte mi lugar especial en el parque de chapultepec."
       },
       {
         image: "./imagenes/aventura-ejemplo.jpg",
         imageAlt: "Fotografía de ejemplo para una aventura",
         imagePlaceholder: "[Imagen para reemplazar]",
-        title: "Vale por una nueva aventura",
-        text: "Tú eliges el destino; yo pongo las ganas. Toca para canjear.",
-        redeemedText: "¡Canjeado! Es hora de planear nuestra aventura.",
-        redeemed: false
+        title: "Aventuras por la ciudad",
+        text: "Tú eliges la linea y yo elijo la estación, veamos que conocemos"
       }
     ]
   }

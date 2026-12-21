@@ -208,7 +208,6 @@
                 :style="{ '--delay': `${index * 80}ms` }"
                 type="button"
                 :aria-pressed="voucher.redeemed"
-                @click="toggleVoucher(index)"
               >
                 <span class="voucher-image-wrap">
                   <v-img :src="voucher.image" :alt="voucher.imageAlt" cover class="voucher-image">
@@ -225,7 +224,6 @@
                 </span>
                 <span class="voucher-copy">
                   <strong>{{ voucher.title }}</strong>
-                  <span>{{ voucher.redeemed ? voucher.redeemedText : voucher.text }}</span>
                 </span>
               </button>
             </div>
