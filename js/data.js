@@ -6,7 +6,7 @@ export const content = {
     title: "Lore, recordemos juntos este año.",
     subtitle: "By, tu novio Miguel que te ama mucho.",
     scrollLabel: "Desliza para descubrir",
-    image: "./imagenes/portada-ejemplo.jpg",
+    image: "./imagenes/portada.jpg",
     imageAlt: "Un corazón formado con las manos al atardecer",
     imagePlaceholder: ""
   },
