@@ -79,25 +79,25 @@ export const content = {
     title: "Mis momentos favoritos contigo",
     items: [
       {
-        image: "./imagenes/sonrisas-ejemplo.jpg",
+        image: "./imagenes/regalo-jorge.jpeg",
         imageAlt: "Fotografía de ejemplo para un momento favorito",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "El mejor regalo del mundo",
         text: "El día que me diste el mejor regalo del mundo."
       },
       {
-        image: "./imagenes/recuerdo-ejemplo.jpg",
+        image: "./imagenes/dias-flojera.jpeg",
         imageAlt: "Fotografía de ejemplo para otro momento favorito",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Días de flojera",
         text: "Amo estar contigo abrazados mirando peliculas."
       },
       {
-	image: "./imagenes/recuerdo-ejemplo.jpg",
-	imageAlt: "Fotografia de el acta de matrimonio simbolica",
-	imagePlaceholder: "[Imagen para reemplazar]",
-	title: "El día que nos casamos",
-	text: "Recuerdo el día que simbolicamente me mandaste un acta de matrimonio, es tan bonito saber que te gustaria que compartieramos una vida juntos." 
+	      image: "./imagenes/acta-matrimonio-simbolica.jpeg",
+	      imageAlt: "Fotografia de el acta de matrimonio simbolica",
+	      imagePlaceholder: "[Imagen para reemplazar]",
+	      title: "Y esque como olvidar que recientemente nos casamos",
+	      text: "El día que simbolicamente me mandaste un acta de matrimonio, es tan bonito saber que te gustaria que compartieramos una vida juntos." 
       }
     ]
   },
@@ -107,14 +107,14 @@ export const content = {
     title: "Aventuras pendientes para este nuevo año",
     items: [
       {
-        image: "./imagenes/juntos-ejemplo.jpg",
+        image: "./imagenes/pelicula-avengers.jpeg",
         imageAlt: "Fotografía de ejemplo para una cita",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Veremos una nueva pelicula juntos",
         text: "Noche con pelicualas y palomitas viendo ¡Avengers Doomsday!"
       },
       {
-        image: "./imagenes/recuerdo-ejemplo.jpg",
+        image: "./imagenes/picnic-chapultepec.jpeg",
         imageAlt: "Fotografía de ejemplo para un abrazo",
         imagePlaceholder: "[Imagen para reemplazar]",
         title: "Picnic en chapultepec",
