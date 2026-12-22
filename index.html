@@ -193,68 +193,68 @@
           </section>
 
           <!-- Parte 5: Aventuras -->
-          <section id="vales" class="section vouchers-section" aria-labelledby="vouchers-title">
+          <section id="vales" class="section newMoments-section" aria-labelledby="newMoments-title">
             <div class="section-heading reveal">
-              <p class="eyebrow">{{ vouchers.eyebrow }}</p>
-              <h2 id="vouchers-title">{{ vouchers.title }}</h2>
+              <p class="eyebrow">{{ newMoments.eyebrow }}</p>
+              <h2 id="newMoments-title">{{ newMoments.title }}</h2>
             </div>
 
-            <div class="vouchers-list">
+            <div class="newMoments-list">
               <button
-                v-for="(voucher, index) in vouchers.items"
+                v-for="(newMoment, index) in newMoments.items"
                 :key="index"
-                class="voucher-card reveal"
+                class="newMoment-card reveal"
                 :style="{ '--delay': `${index * 80}ms` }"
                 type="button"
-                :aria-label="`Ver en grande: ${voucher.title}`"
-                @click="openVoucherPreview(voucher)"
+                :aria-label="`Ver en grande: ${newMoment.title}`"
+                @click="opennewMomentPreview(newMoment)"
               >
-                <span class="voucher-image-wrap">
-                  <v-img :src="voucher.image" :alt="voucher.imageAlt" cover class="voucher-image">
+                <span class="newMoment-image-wrap">
+                  <v-img :src="newMoment.image" :alt="newMoment.imageAlt" cover class="newMoment-image">
                     <template v-slot:placeholder>
-                      <span class="voucher-placeholder">
+                      <span class="newMoment-placeholder">
                         <v-icon icon="mdi-image-outline" size="34" />
-                        {{ voucher.imagePlaceholder }}
+                        {{ newMoment.imagePlaceholder }}
                       </span>
                     </template>
                   </v-img>
                 </span>
-                <span class="voucher-copy">
-                  <strong>{{ voucher.title }}</strong>
-                  <span>{{ voucher.text }}</span>
-                  <span class="voucher-expand-hint">Toca para ver en grande</span>
+                <span class="newMoment-copy">
+                  <strong>{{ newMoment.title }}</strong>
+                  <span>{{ newMoment.text }}</span>
+                  <span class="newMoment-expand-hint">Toca para ver en grande</span>
                 </span>
               </button>
             </div>
 
-            <v-dialog v-model="voucherDialog" max-width="720" scrollable>
-              <article v-if="selectedVoucher" class="voucher-modal" role="document">
+            <v-dialog v-model="newMomentDialog" max-width="720" scrollable>
+              <article v-if="selectednewMoment" class="newMoment-modal" role="document">
                 <button
-                  class="voucher-modal-close"
+                  class="newMoment-modal-close"
                   type="button"
                   aria-label="Cerrar vista ampliada"
-                  @click="closeVoucherPreview"
+                  @click="closenewMomentPreview"
                 >
                   <v-icon icon="mdi-close" size="26" />
                 </button>
                 <v-img
-                  :src="selectedVoucher.image"
-                  :alt="selectedVoucher.imageAlt"
+                  :src="selectednewMoment.image"
+                  :alt="selectednewMoment.imageAlt"
                   cover
                   eager
-                  class="voucher-modal-image"
+                  class="newMoment-modal-image"
                 >
                   <template v-slot:placeholder>
                     <div class="image-placeholder">
                       <v-icon icon="mdi-image-outline" size="42" />
-                      <span>{{ selectedVoucher.imagePlaceholder }}</span>
+                      <span>{{ selectednewMoment.imagePlaceholder }}</span>
                     </div>
                   </template>
                 </v-img>
-                <div class="voucher-modal-copy">
+                <div class="newMoment-modal-copy">
                   <p class="eyebrow">Plan pendiente</p>
-                  <h3>{{ selectedVoucher.title }}</h3>
-                  <p>{{ selectedVoucher.text }}</p>
+                  <h3>{{ selectednewMoment.title }}</h3>
+                  <p>{{ selectednewMoment.text }}</p>
                 </div>
               </article>
             </v-dialog>

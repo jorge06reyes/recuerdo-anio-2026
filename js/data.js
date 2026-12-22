@@ -102,7 +102,7 @@ export const content = {
     ]
   },
 
-  vouchers: {
+  newMoments: {
     eyebrow: "Nos esperan nuevos momentos juntos, \"mi amor\".",
     title: "Aventuras pendientes para este nuevo año",
     items: [
