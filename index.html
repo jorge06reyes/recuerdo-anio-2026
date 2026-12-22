@@ -226,7 +226,7 @@
               </button>
             </div>
 
-            <v-dialog v-model="newMomentDialog" class="newMoment-dialog" max-width="720" scrollable>
+            <v-dialog :model-value="newMomentDialog" @update:model-value="!$event && closenewMomentPreview()" class="newMoment-dialog" max-width="720" scrollable>
               <article v-if="selectednewMoment" class="newMoment-modal" role="document">
                 <button
                   class="newMoment-modal-close"
@@ -295,11 +295,14 @@
           </section>
 
         </main>
+        <v-snackbar v-model="exitNotice" :timeout="3000" location="bottom">
+          Vuelve a presionar atrás para salir.
+        </v-snackbar>
       </v-app>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vuetify@3.7.6/dist/vuetify.min.js"></script>
-    <script type="module" src="./js/app.js?v=3"></script>
+    <script type="module" src="./js/app.js?v=4"></script>
   </body>
 </html>

@@ -12,6 +12,7 @@ Una pagina web romantica y responsiva para compartir recuerdos, momentos especia
 - Vales interactivos que pueden marcarse como canjeados.
 - Animaciones al deslizar y soporte para movimiento reducido.
 - Diseno adaptable para dispositivos moviles y escritorio.
+- Al retroceder, el modal de aventuras se cierra; fuera del modal, el primer retroceso avisa y el segundo sale de la pagina. La navegacion final depende del navegador o de WhatsApp.
 
 ## Tecnologias
 

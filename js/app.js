@@ -1,6 +1,6 @@
 import { content } from "./data.js?v=3";
 
-const { createApp, ref } = Vue;
+const { createApp, onBeforeUnmount, onMounted, ref } = Vue;
 const vuetify = Vuetify.createVuetify({
   theme: {
     defaultTheme: "loreTheme",
@@ -35,6 +35,66 @@ createApp({
     const displayedReason = ref("");
     const reasonDuration = 4200;
     let reasonId = 0;
+    const historyKey = "recuerdoAnio";
+    const exitNotice = ref(false);
+    let historyLayer;
+    let closingPreview = false;
+
+    function currentHistoryEntry() {
+      return window.history.state?.[historyKey];
+    }
+
+    function pushHistoryEntry(entry) {
+      window.history.pushState({ ...window.history.state, [historyKey]: entry }, "");
+      historyLayer = entry.layer;
+    }
+
+    function ensureExitGuard() {
+      if (!currentHistoryEntry()) {
+        pushHistoryEntry({ layer: "guard" });
+      } else {
+        historyLayer = currentHistoryEntry().layer;
+      }
+    }
+
+    function handleHistoryChange(event) {
+      const previousLayer = historyLayer;
+      const entry = event.state?.[historyKey];
+      historyLayer = entry?.layer;
+      closingPreview = false;
+
+      if (entry?.layer === "modal" && newMoments.value.items[entry.index]) {
+        selectednewMoment.value = newMoments.value.items[entry.index];
+        newMomentDialog.value = true;
+      } else {
+        newMomentDialog.value = false;
+        if (previousLayer === "guard" && !entry) {
+          exitNotice.value = true;
+        }
+      }
+    }
+
+    function handlePageShow(event) {
+      if (event.persisted) {
+        ensureExitGuard();
+      }
+    }
+
+    onMounted(() => {
+      ensureExitGuard();
+      const entry = currentHistoryEntry();
+      if (entry?.layer === "modal" && newMoments.value.items[entry.index]) {
+        selectednewMoment.value = newMoments.value.items[entry.index];
+        newMomentDialog.value = true;
+      }
+      window.addEventListener("popstate", handleHistoryChange);
+      window.addEventListener("pageshow", handlePageShow);
+    });
+
+    onBeforeUnmount(() => {
+      window.removeEventListener("popstate", handleHistoryChange);
+      window.removeEventListener("pageshow", handlePageShow);
+    });
 
     function removeReason(id) {
       visibleReasons.value = visibleReasons.value.filter((reason) => reason.id !== id);
@@ -59,12 +119,22 @@ createApp({
     }
 
     function opennewMomentPreview(newMoment) {
+      if (closingPreview) return;
+      ensureExitGuard();
       selectednewMoment.value = newMoment;
+      pushHistoryEntry({ layer: "modal", index: newMoments.value.items.indexOf(newMoment) });
       newMomentDialog.value = true;
+      exitNotice.value = false;
     }
 
     function closenewMomentPreview() {
-      newMomentDialog.value = false;
+      if (closingPreview) return;
+      if (currentHistoryEntry()?.layer === "modal") {
+        closingPreview = true;
+        window.history.back();
+      } else {
+        newMomentDialog.value = false;
+      }
     }
 
     function toggleGratitude() {
@@ -83,6 +153,7 @@ createApp({
       newMoments,
       newMomentDialog,
       selectednewMoment,
+      exitNotice,
       gratitudeRevealed,
       visibleReasons,
       reasonDuration,
