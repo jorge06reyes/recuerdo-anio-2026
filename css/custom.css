@@ -726,6 +726,29 @@ body {
     max-width: 900px;
     margin-inline: auto;
   }
+
+  .vouchers-list {
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .voucher-card {
+    min-height: 250px;
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  .voucher-image-wrap {
+    height: 138px;
+    min-height: 138px;
+  }
+
+  .voucher-copy strong {
+    font-size: 1.08rem;
+  }
+
+  .voucher-copy > span {
+    font-size: 0.88rem;
+  }
 }
 
 @media (orientation: landscape) and (min-width: 600px) {
@@ -787,6 +810,32 @@ body {
   .vouchers-list {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1.25rem;
+  }
+
+  .vouchers-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1380px;
+  }
+
+  .voucher-card {
+    min-height: 168px;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.65rem;
+  }
+
+  .voucher-image-wrap {
+    height: 156px;
+    min-height: 156px;
+  }
+
+  .voucher-copy strong {
+    font-size: 1.12rem;
+  }
+
+  .voucher-copy > span {
+    font-size: 0.92rem;
+    line-height: 1.45;
   }
 
   .love-timeline {
