@@ -466,6 +466,13 @@ body {
   font-size: 0.82rem;
 }
 
+.newMoment-dialog .v-overlay__scrim {
+  background: transparent;
+  opacity: 1;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
 .newMoment-modal {
   position: relative;
   width: min(720px, calc(100vw - 2rem));
