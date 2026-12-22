@@ -466,10 +466,6 @@ body {
   font-size: 0.82rem;
 }
 
-.newMoment-dialog .v-overlay__content {
-  filter: blur(15px);
-}
-
 .newMoment-modal {
   position: relative;
   width: min(720px, calc(100vw - 2rem));
