@@ -28,7 +28,8 @@ createApp({
     const timeline = ref(content.timeline);
     const favorites = ref(content.favorites);
     const vouchers = ref(content.vouchers);
-    const expandedVoucherIndex = ref(null);
+    const voucherDialog = ref(false);
+    const selectedVoucher = ref(null);
     const gratitudeRevealed = ref(false);
     const visibleReasons = ref([]);
     const displayedReason = ref("");
@@ -57,8 +58,14 @@ createApp({
       visibleReasons.value.push({ id, text: nextReason });
     }
 
-    function toggleVoucherPreview(index) {
-      expandedVoucherIndex.value = expandedVoucherIndex.value === index ? null : index;
+    function openVoucherPreview(voucher) {
+      selectedVoucher.value = voucher;
+      voucherDialog.value = true;
+    }
+
+    function closeVoucherPreview() {
+      voucherDialog.value = false;
+      selectedVoucher.value = null;
     }
 
     function toggleGratitude() {
@@ -75,13 +82,15 @@ createApp({
       timeline,
       favorites,
       vouchers,
-      expandedVoucherIndex,
+      voucherDialog,
+      selectedVoucher,
       gratitudeRevealed,
       visibleReasons,
       reasonDuration,
       removeReason,
       showAnotherReason,
-      toggleVoucherPreview,
+      openVoucherPreview,
+      closeVoucherPreview,
       toggleGratitude,
       scrollToSection
     };

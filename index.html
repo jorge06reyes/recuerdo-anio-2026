@@ -192,7 +192,7 @@
             </div>
           </section>
 
-          <!-- Parte 5: Vales -->
+          <!-- Parte 5: Aventuras -->
           <section id="vales" class="section vouchers-section" aria-labelledby="vouchers-title">
             <div class="section-heading reveal">
               <p class="eyebrow">{{ vouchers.eyebrow }}</p>
@@ -204,38 +204,60 @@
                 v-for="(voucher, index) in vouchers.items"
                 :key="index"
                 class="voucher-card reveal"
-                :class="{
-                  redeemed: voucher.redeemed,
-                  'voucher-card-expanded': expandedVoucherIndex === index
-                }"
                 :style="{ '--delay': `${index * 80}ms` }"
                 type="button"
-                :aria-label="`${expandedVoucherIndex === index ? 'Reducir' : 'Ampliar'} vale: ${voucher.title}`"
-                :aria-expanded="expandedVoucherIndex === index"
-                @click="toggleVoucherPreview(index)"
+                :aria-label="`Ver en grande: ${voucher.title}`"
+                @click="openVoucherPreview(voucher)"
               >
                 <span class="voucher-image-wrap">
                   <v-img :src="voucher.image" :alt="voucher.imageAlt" cover class="voucher-image">
                     <template v-slot:placeholder>
                       <span class="voucher-placeholder">
-                        <v-icon icon="mdi-gift-outline" size="34" />
+                        <v-icon icon="mdi-image-outline" size="34" />
                         {{ voucher.imagePlaceholder }}
                       </span>
                     </template>
                   </v-img>
-                  <span class="voucher-check">
-                    <v-icon icon="mdi-check" size="22" />
-                  </span>
                 </span>
                 <span class="voucher-copy">
                   <strong>{{ voucher.title }}</strong>
                   <span>{{ voucher.text }}</span>
-                  <span class="voucher-expand-hint">
-                    {{ expandedVoucherIndex === index ? "Toca para reducir" : "Toca para ver en grande" }}
-                  </span>
+                  <span class="voucher-expand-hint">Toca para ver en grande</span>
                 </span>
               </button>
             </div>
+
+            <v-dialog v-model="voucherDialog" max-width="720" scrollable>
+              <article v-if="selectedVoucher" class="voucher-modal" role="document">
+                <button
+                  class="voucher-modal-close"
+                  type="button"
+                  aria-label="Cerrar vista ampliada"
+                  @click="closeVoucherPreview"
+                >
+                  <v-icon icon="mdi-close" size="26" />
+                </button>
+                <v-img
+                  :src="selectedVoucher.image"
+                  :alt="selectedVoucher.imageAlt"
+                  cover
+                  eager
+                  class="voucher-modal-image"
+                >
+                  <template v-slot:placeholder>
+                    <div class="image-placeholder">
+                      <v-icon icon="mdi-image-outline" size="42" />
+                      <span>{{ selectedVoucher.imagePlaceholder }}</span>
+                    </div>
+                  </template>
+                </v-img>
+                <div class="voucher-modal-copy">
+                  <p class="eyebrow">Plan pendiente</p>
+                  <h3>{{ selectedVoucher.title }}</h3>
+                  <p>{{ selectedVoucher.text }}</p>
+                </div>
+              </article>
+            </v-dialog>
           </section>
 
           <section id="agradecimiento" class="section agradecimiento-section" aria-labelledby="agradecimiento-title">
