@@ -81,7 +81,14 @@ createApp({
     }
 
     onMounted(() => {
-      ensureExitGuard();
+      const navigation = window.recuerdoNavigation;
+      window.removeEventListener("popstate", navigation.onPopState);
+      if (navigation.backBeforeReady) {
+        historyLayer = currentHistoryEntry()?.layer;
+        exitNotice.value = true;
+      } else {
+        ensureExitGuard();
+      }
       const entry = currentHistoryEntry();
       if (entry?.layer === "modal" && newMoments.value.items[entry.index]) {
         selectednewMoment.value = newMoments.value.items[entry.index];
