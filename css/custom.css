@@ -467,10 +467,13 @@ body {
 }
 
 .newMoment-dialog .v-overlay__scrim {
-  background: transparent;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(255, 255, 255, 0.1), transparent 45%),
+    radial-gradient(ellipse at 85% 90%, rgba(125, 211, 252, 0.1), transparent 45%),
+    rgba(11, 15, 23, 0.22);
   opacity: 1;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
 }
 
 .newMoment-modal {
