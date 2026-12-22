@@ -28,6 +28,8 @@ createApp({
     const timeline = ref(content.timeline);
     const favorites = ref(content.favorites);
     const vouchers = ref(content.vouchers);
+    const expandedVoucherIndex = ref(null);
+    const gratitudeRevealed = ref(false);
     const visibleReasons = ref([]);
     const displayedReason = ref("");
     const reasonDuration = 4200;
@@ -55,8 +57,12 @@ createApp({
       visibleReasons.value.push({ id, text: nextReason });
     }
 
-    function toggleVoucher(index) {
-      vouchers.value.items[index].redeemed = !vouchers.value.items[index].redeemed;
+    function toggleVoucherPreview(index) {
+      expandedVoucherIndex.value = expandedVoucherIndex.value === index ? null : index;
+    }
+
+    function toggleGratitude() {
+      gratitudeRevealed.value = !gratitudeRevealed.value;
     }
 
     function scrollToSection(id) {
@@ -69,11 +75,14 @@ createApp({
       timeline,
       favorites,
       vouchers,
+      expandedVoucherIndex,
+      gratitudeRevealed,
       visibleReasons,
       reasonDuration,
       removeReason,
       showAnotherReason,
-      toggleVoucher,
+      toggleVoucherPreview,
+      toggleGratitude,
       scrollToSection
     };
   },

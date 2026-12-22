@@ -204,10 +204,15 @@
                 v-for="(voucher, index) in vouchers.items"
                 :key="index"
                 class="voucher-card reveal"
-                :class="{ redeemed: voucher.redeemed }"
+                :class="{
+                  redeemed: voucher.redeemed,
+                  'voucher-card-expanded': expandedVoucherIndex === index
+                }"
                 :style="{ '--delay': `${index * 80}ms` }"
                 type="button"
-                :aria-pressed="voucher.redeemed"
+                :aria-label="`${expandedVoucherIndex === index ? 'Reducir' : 'Ampliar'} vale: ${voucher.title}`"
+                :aria-expanded="expandedVoucherIndex === index"
+                @click="toggleVoucherPreview(index)"
               >
                 <span class="voucher-image-wrap">
                   <v-img :src="voucher.image" :alt="voucher.imageAlt" cover class="voucher-image">
@@ -225,10 +230,49 @@
                 <span class="voucher-copy">
                   <strong>{{ voucher.title }}</strong>
                   <span>{{ voucher.text }}</span>
+                  <span class="voucher-expand-hint">
+                    {{ expandedVoucherIndex === index ? "Toca para reducir" : "Toca para ver en grande" }}
+                  </span>
                 </span>
               </button>
             </div>
           </section>
+
+          <section id="agradecimiento" class="section agradecimiento-section" aria-labelledby="agradecimiento-title">
+            <div class="section-heading letter-intro reveal">
+              <p class="eyebrow">Una última sorpresa</p>
+              <h2 id="agradecimiento-title">Tengo una carta para ti</h2>
+            </div>
+
+            <button
+              class="letter-envelope reveal"
+              :class="{ 'is-open': gratitudeRevealed }"
+              type="button"
+              :aria-label="gratitudeRevealed ? 'Cerrar la carta' : 'Abrir la carta de agradecimiento'"
+              aria-controls="agradecimiento-carta"
+              :aria-expanded="gratitudeRevealed"
+              @click="toggleGratitude"
+            >
+              <span class="letter-seal" aria-hidden="true">♥</span>
+              <span class="letter-envelope-caption">
+                {{ gratitudeRevealed ? "Toca para cerrar la carta" : "Toca para abrir" }}
+              </span>
+            </button>
+
+            <transition name="letter-reveal">
+              <article
+                v-show="gratitudeRevealed"
+                id="agradecimiento-carta"
+                class="thank-you-letter"
+                aria-labelledby="agradecimiento-subtitle"
+              >
+                <p class="eyebrow">Con todo mi amor</p>
+                <h3>Gracias por este año tan hermoso. Nos espera un gran año 2027 juntos.</h3>
+                <h2 id="agradecimiento-subtitle">¡Feliz Año Nuevo!</h2>
+              </article>
+            </transition>
+          </section>
+
         </main>
       </v-app>
     </div>

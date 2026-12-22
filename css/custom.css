@@ -66,6 +66,24 @@ body {
   animation: hero-focus 1s ease-out both;
 }
 
+.hero-section::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: 0.65rem;
+  right: 1.5rem;
+  left: 1.5rem;
+  height: 18px;
+  background:
+    radial-gradient(circle at 8% 10px, #7dd3fc 0 2px, rgba(125, 211, 252, 0.22) 3px, transparent 7px),
+    radial-gradient(circle at 29% 10px, #f3cf83 0 2px, rgba(243, 207, 131, 0.22) 3px, transparent 7px),
+    radial-gradient(circle at 50% 10px, #e87979 0 2px, rgba(232, 121, 121, 0.22) 3px, transparent 7px),
+    radial-gradient(circle at 71% 10px, #7dd3fc 0 2px, rgba(125, 211, 252, 0.22) 3px, transparent 7px),
+    radial-gradient(circle at 92% 10px, #f3cf83 0 2px, rgba(243, 207, 131, 0.22) 3px, transparent 7px),
+    linear-gradient(177deg, transparent 7px, rgba(239, 214, 155, 0.45) 8px, transparent 9px);
+  pointer-events: none;
+}
+
 .hero-image {
   position: absolute !important;
   inset: 0;
@@ -97,6 +115,12 @@ body {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.eyebrow::after {
+  content: " ✦";
+  color: rgba(239, 214, 155, 0.8);
+  font-size: 0.82em;
 }
 
 .hero-content h1,
@@ -363,7 +387,7 @@ body {
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
 }
 
 .voucher-card:active {
@@ -376,11 +400,53 @@ body {
   transform: rotate(-0.35deg);
 }
 
+.voucher-card-expanded {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  border-color: var(--sky);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+.voucher-card-expanded .voucher-image-wrap {
+  height: clamp(200px, 52vw, 360px);
+  min-height: 0;
+  border-radius: 1rem;
+}
+
+.voucher-card-expanded .voucher-copy {
+  padding: 0.4rem 0.35rem 0.2rem;
+}
+
+.voucher-card-expanded .voucher-copy strong {
+  font-size: clamp(1.2rem, 4vw, 1.55rem);
+}
+
+.voucher-card-expanded .voucher-copy > span:not(.voucher-expand-hint) {
+  font-size: 1rem;
+}
+
+.voucher-expand-hint {
+  display: block;
+  margin-top: 0.7rem;
+  color: var(--sky-light) !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.voucher-card:focus-visible,
+.letter-envelope:focus-visible {
+  outline: 2px solid var(--sky-light);
+  outline-offset: 4px;
+}
+
 .voucher-image-wrap {
   position: relative;
+  height: 100px;
   min-height: 100px;
   overflow: hidden;
   border-radius: 0.85rem;
+  transition: height 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .voucher-image {
@@ -430,6 +496,139 @@ body {
 
 .voucher-copy > span {
   font-size: 0.82rem;
+}
+
+.agradecimiento-section {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.1), transparent 18rem),
+    var(--ink);
+}
+
+.letter-intro {
+  margin-bottom: 0.75rem;
+}
+
+.letter-envelope {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 310px);
+  height: 190px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #172434, #101722);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.letter-envelope::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 18%;
+  background: linear-gradient(145deg, #263a50, #1a2a3c);
+  clip-path: polygon(0 0, 100% 0, 50% 82%);
+  transform-origin: top;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.letter-envelope::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 72%;
+  background:
+    linear-gradient(145deg, transparent 49.5%, #26394d 50%) left bottom / 50% 100% no-repeat,
+    linear-gradient(215deg, transparent 49.5%, #1c2d40 50%) right bottom / 50% 100% no-repeat;
+  pointer-events: none;
+}
+
+.letter-envelope.is-open::before {
+  transform: rotateX(180deg);
+}
+
+.letter-seal {
+  position: absolute;
+  z-index: 3;
+  top: 54%;
+  left: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: #b94f5c;
+  color: #fff3f1;
+  font-size: 1.25rem;
+  transform: translate(-50%, -50%);
+  transition: opacity 220ms ease;
+}
+
+.letter-envelope.is-open .letter-seal {
+  opacity: 0;
+}
+
+.letter-envelope-caption {
+  position: absolute;
+  z-index: 4;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  left: 0.75rem;
+  color: var(--sky-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.thank-you-letter {
+  width: min(100%, 620px);
+  margin: 1.5rem auto 0;
+  padding: clamp(1.4rem, 5vw, 2.4rem);
+  border: 1px solid var(--border);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, rgba(23, 31, 46, 0.98), rgba(18, 24, 36, 0.98));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+}
+
+.thank-you-letter h3 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  line-height: 1.25;
+}
+
+.thank-you-letter h2 {
+  margin: 0;
+  color: var(--sky-light);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+}
+
+.letter-reveal-enter-active,
+.letter-reveal-leave-active {
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.letter-reveal-enter-from,
+.letter-reveal-leave-to {
+  opacity: 0;
+  transform: translateY(14px);
 }
 
 .voucher-check {
@@ -517,6 +716,10 @@ body {
   .vouchers-list {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.25rem;
+  }
+
+  .voucher-card-expanded {
+    grid-column: 1 / -1;
   }
 
   .love-timeline {
@@ -619,6 +822,13 @@ body {
 
   .hero-section {
     animation: none;
+  }
+
+  .letter-envelope::before,
+  .letter-envelope .letter-seal,
+  .letter-reveal-enter-active,
+  .letter-reveal-leave-active {
+    transition: none;
   }
 
   .scroll-cue .v-icon {
