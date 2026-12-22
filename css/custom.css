@@ -394,6 +394,44 @@ body {
   transform: scale(0.98);
 }
 
+.newMoment-card.is-previewing {
+  border-color: rgba(125, 211, 252, 0.72);
+  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.16);
+}
+
+.newMoment-card.is-previewing .newMoment-image {
+  filter: blur(7px) saturate(0.75);
+  transform: scale(1.08);
+}
+
+.newMoment-card.is-previewing .newMoment-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 15, 23, 0.38);
+  backdrop-filter: blur(2px);
+}
+
+.newMoment-image {
+  transition: filter 260ms ease, transform 260ms ease;
+}
+
+.newMoment-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  transition: background 260ms ease;
+}
+
+.v-overlay.newMoment-overlay .v-overlay__scrim,
+.v-overlay:has(.newMoment-modal) .v-overlay__scrim {
+  background: rgba(5, 7, 11, 0.72) !important;
+  backdrop-filter: blur(10px) saturate(0.75);
+  -webkit-backdrop-filter: blur(10px) saturate(0.75);
+}
+
 .newMoment-expand-hint {
   display: block;
   margin-top: 0.7rem;

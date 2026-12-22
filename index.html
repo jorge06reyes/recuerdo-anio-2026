@@ -204,6 +204,7 @@
                 v-for="(newMoment, index) in newMoments.items"
                 :key="index"
                 class="newMoment-card reveal"
+                :class="{ 'is-previewing': selectednewMoment === newMoment && newMomentDialog }"
                 :style="{ '--delay': `${index * 80}ms` }"
                 type="button"
                 :aria-label="`Ver en grande: ${newMoment.title}`"
@@ -222,7 +223,6 @@
                 <span class="newMoment-copy">
                   <strong>{{ newMoment.title }}</strong>
                   <span>{{ newMoment.text }}</span>
-                  <span class="newMoment-expand-hint">Toca para ver en grande</span>
                 </span>
               </button>
             </div>
