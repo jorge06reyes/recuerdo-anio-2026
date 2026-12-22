@@ -204,7 +204,6 @@
                 v-for="(newMoment, index) in newMoments.items"
                 :key="index"
                 class="newMoment-card reveal"
-                :class="{ 'is-previewing': selectednewMoment === newMoment && newMomentDialog }"
                 :style="{ '--delay': `${index * 80}ms` }"
                 type="button"
                 :aria-label="`Ver en grande: ${newMoment.title}`"
@@ -227,7 +226,7 @@
               </button>
             </div>
 
-            <v-dialog v-model="newMomentDialog" max-width="720" scrollable>
+            <v-dialog v-model="newMomentDialog" class="newMoment-dialog" max-width="720" scrollable>
               <article v-if="selectednewMoment" class="newMoment-modal" role="document">
                 <button
                   class="newMoment-modal-close"

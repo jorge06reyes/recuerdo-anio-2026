@@ -65,7 +65,6 @@ createApp({
 
     function closenewMomentPreview() {
       newMomentDialog.value = false;
-      selectednewMoment.value = null;
     }
 
     function toggleGratitude() {
