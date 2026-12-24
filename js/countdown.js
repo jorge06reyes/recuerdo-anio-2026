@@ -1,5 +1,6 @@
 (() => {
-  const unlockTime = Date.UTC(2027, 0, 1, 6);
+  const unlockTime = Date.now() + 5 * 60 * 1000;
+  // const unlockTime = Date.UTC(2027, 0, 1, 6);
   const screen = document.getElementById("countdown-screen");
   const corner = document.getElementById("envelope-corner");
   const error = document.getElementById("countdown-error");
