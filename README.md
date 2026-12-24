@@ -4,6 +4,7 @@ Una pagina web romantica y responsiva para compartir recuerdos, momentos especia
 
 ## Caracteristicas
 
+- Cuenta regresiva hasta el 1 de enero de 2027 a las 00:00 en Ciudad de Mexico (06:00 UTC). Antes de esa hora el contenido principal no se monta. El bloqueo depende del reloj del dispositivo y no protege el contenido frente a quien inspeccione los archivos.
 - Portada con imagen principal y descripcion.
 - Tarjetas con razones especiales.
 - Razones aleatorias apiladas arriba del boton, sin bloquear clics: hasta 3 mensajes que entran desde abajo y empujan suavemente los anteriores. Cada uno empieza visible, sube 6rem y se desvanece durante 4.2 segundos segun su propio tiempo de vida, incluso si aparece solo. Se elimina del DOM al terminar el desvanecimiento; con movimiento reducido solo se desvanece, sin desplazarse.
@@ -78,5 +79,6 @@ Antes de subir el sitio a un dominio propio, actualiza las URLs abiertas de What
 |-- imagenes/
 `-- js/
     |-- app.js
+    |-- countdown.js
     `-- data.js
 ```

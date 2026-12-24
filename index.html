@@ -45,6 +45,25 @@
   </head>
 
   <body>
+    <main id="countdown-screen" class="countdown-screen" aria-labelledby="countdown-title">
+      <div class="countdown-content">
+        <div class="countdown-stars" aria-hidden="true">✦ <span>✧</span> ✦</div>
+        <p class="countdown-eyebrow">Algo especial está por llegar</p>
+        <h1 id="countdown-title">Cada segundo nos acerca</h1>
+        <p class="countdown-subtitle">Una pequeña sorpresa te espera en el nuevo año.</p>
+        <div class="countdown-clock" role="timer" aria-label="Tiempo restante">
+          <div><strong id="countdown-days">--</strong><span>días</span></div>
+          <div><strong id="countdown-hours">--</strong><span>horas</span></div>
+          <div><strong id="countdown-minutes">--</strong><span>minutos</span></div>
+          <div><strong id="countdown-seconds">--</strong><span>segundos</span></div>
+        </div>
+        <p class="countdown-date">1 de enero de 2027 · Ciudad de México</p>
+        <p id="countdown-error" class="countdown-error" hidden>No se pudo abrir la sorpresa. Recarga la página para intentarlo de nuevo.</p>
+      </div>
+      <div class="countdown-envelope" aria-hidden="true"><span>♥</span></div>
+      <button id="envelope-corner" class="envelope-corner" type="button" aria-label="Sobre"></button>
+    </main>
+    <template id="app-template">
     <div id="app">
       <v-app>
         <main class="mobile-shell" aria-label="Recuerdo especial">
@@ -318,9 +337,8 @@
         </v-snackbar>
       </v-app>
     </div>
+    </template>
 
-    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vuetify@3.7.6/dist/vuetify.min.js"></script>
-    <script type="module" src="./js/app.js?v=5"></script>
+    <script src="./js/countdown.js"></script>
   </body>
 </html>
