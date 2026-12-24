@@ -4,7 +4,7 @@ export const content = {
   hero: {
     eyebrow: "Han pasado muchas cosas...",
     title: "Lore, recordemos juntos este año.",
-    subtitle: "Tu novio Miguel, que te ama mucho.",
+    subtitle: "De tu novio Miguel, que te ama tres millones.",
     scrollLabel: "Desliza para descubrir",
     image: "./imagenes/portada.jpg",
     imageAlt: "Un corazón formado con las manos al atardecer",
@@ -54,8 +54,8 @@ export const content = {
         image: "./imagenes/collar-corazon-terciopelo.jpeg",
         imageAlt: "Fotografía de ejemplo para un recuerdo compartido",
         imagePlaceholder: "[Imagen para reemplazar]",
-        title: "Cuando todo comenzó",
-        text: "Recuerdo el momento exacto en que todo comenzó, lleno de emociones y expectativas."
+        title: "Cuando todo comenzó 4-octubre-2026",
+        text: "Recuerdo aquel momento exacto en que todo comenzó, lleno de emociones y expectativas."
       },
       {
         image: "./imagenes/aventura-six-flags.jpeg",
