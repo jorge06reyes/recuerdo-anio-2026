@@ -64,7 +64,7 @@
     const now = Date.now();
     taps = now - lastTap <= 2000 ? taps + 1 : 1;
     lastTap = now;
-    if (taps >= 10) unlock();
+    if (taps >= 20) unlock();
   });
 
   document.addEventListener("visibilitychange", () => {
